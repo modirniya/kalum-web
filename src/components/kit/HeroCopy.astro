@@ -26,6 +26,13 @@ const { eyebrow, title, accent, lead, size = "display" } = Astro.props;
   ]}
 >
   {Astro.slots.has("title") ? <slot name="title" /> : title}
+  {/*
+    The explicit space is load-bearing. The accent is a block span, so the page
+    shows two lines either way, but the compiler drops the newline between the
+    two expressions and the H1's text became "…anywhere.They just pick up."
+    Google lifted exactly that into a snippet (seen 2026-12-03).
+  */}
+  {accent && " "}
   {accent && <span class="block text-white/75">{accent}</span>}
 </h1>
 {lead && <p class="text-lead mt-5 max-w-2xl text-white/85">{lead}</p>}
