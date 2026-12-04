@@ -398,6 +398,17 @@ Shipped:
       `Call Turkey from 9¢/min — Dial +90` (price-led). The old value-led title
       was one generic string shared by 26 pages that led with "Rates" — the
       intent this site loses — ahead of "How to Dial", the one it wins.
+- [x] **2026-12-04 — value-led claim changed to "No Internet on Their End"
+      (30 pages: 27 English, 3 Spanish; a one-variable test).** The dial code
+      stays. `Call Egypt — Dial +20, No Internet on Their End`; Spanish `Sin
+      Internet de Su Lado`. Reason and the numbers behind it are in the comment
+      above `fullTitle` in `src/pages/call/[slug].astro`. Seven of the 30 pass
+      60 characters with the brand suffix and drop it (all three Spanish ones).
+      Price-led titles are unchanged. Read the click rate on these pages again
+      in early 2027; if it has not moved, put "No App" back.
+- [x] **2026-12-04 — hero H1 no longer runs its two lines together in the
+      compiled text** ("…anywhere.They just pick up." had reached a Google
+      snippet). One space in `HeroCopy.astro`; 51 built pages.
 - [x] **New `numberFormat` field on `Destination`** — a one-clause restatement
       of `dialingNote`, used to lead the meta description with the dialing fact
       instead of the pitch. Separate field because `dialingNote` runs 140-180

@@ -182,13 +182,21 @@ const heroRateLine = `Currently ${from}${rate} a minute to any ${d.demonym} numb
  * `jordan phone number format` at 11, `oman mobile number digits` at 16. "No
  * app on their end" because it is the one claim a rival rate page cannot copy.
  *
- * Longest render is 60 characters (the Philippines), inside Google's cut.
+ * 2026-12-04 — the value-led claim is now "No Internet on Their End", as a
+ * test of one variable; the dial code stays. Over 2026-09-01..12-01 the
+ * call-without-internet pages took 168 clicks from 9,534 impressions (1.8%)
+ * against 145 from 26,769 (0.5%) on the destination and corridor pages. That
+ * is thin evidence: those pages answer a different query. "On their end" is
+ * deliberate; the caller does need data or Wi-Fi. If the click rate on the
+ * value-led pages has not moved by early 2027, put "No App" back.
+ *
+ * Four value-led titles now pass 60 characters and lose the brand suffix by
+ * the rule below (Afghanistan, El Salvador, the Philippines, Saudi Arabia).
  */
 const fullTitle = priceLed
   ? `Call ${d.name} from ${rate}/min — Dial +${d.dialCode} | Kalum`
-  : `Call ${d.name} — Dial +${d.dialCode}, No App on Their End | Kalum`;
-// The longest render today is 60 (the Philippines), exactly at Google's cut.
-// A longer country name added later would push past it, so drop the brand
+  : `Call ${d.name} — Dial +${d.dialCode}, No Internet on Their End | Kalum`;
+// Google cuts around 60. A title that would pass it drops the brand
 // suffix rather than the differentiator — the brand is already in the H1,
 // og:site_name and the visible domain.
 const title =
