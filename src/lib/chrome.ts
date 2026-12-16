@@ -124,7 +124,7 @@ export const CHROME: Record<Locale, Chrome> = {
 
   ar: {
     home: "/ar/call-without-internet/",
-    homeLabel: "الصفحة الرئيسية لكالوم",
+    homeLabel: "Kalum الصفحة الرئيسية",
     download: "حمّل التطبيق",
     menu: "فتح القائمة",
     nav: [
