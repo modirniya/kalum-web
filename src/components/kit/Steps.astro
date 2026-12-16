@@ -22,7 +22,7 @@ const { steps, layout = "cards", section, class: cls = "" } = Astro.props;
 <ol
   data-section={section}
   class:list={[
-    layout === "cards" ? "grid gap-4 md:grid-cols-3" : "grid gap-4",
+    layout === "cards" ? "grid grid-cols-1 gap-4 md:grid-cols-3" : "grid gap-4",
     cls,
   ]}
 >

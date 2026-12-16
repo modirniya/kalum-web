@@ -106,6 +106,10 @@ html.theme-auto[data-theme="light"] {
     font-family: var(--font-sans);
     color: var(--color-ink);
     background: var(--color-bg);
+    /* At 200% text a long word in a display heading or a card is wider than
+       a 375px screen. Break it rather than widen the page (WCAG 1.4.4 and
+       1.4.10). Only words that cannot fit on a line of their own break. */
+    overflow-wrap: break-word;
   }
 
   ::selection {

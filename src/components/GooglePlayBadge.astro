@@ -12,11 +12,12 @@ interface Props {
 
 const { size = "lg", utm = "kalum-web", cta = false, loading = "eager" } = Astro.props;
 
-// Sized by height to match AppStoreBadge: lg 56px, md 48px, sm 44px. The
+// Sized by height to match AppStoreBadge: lg 56px (48px below sm), md 48px,
+// sm 44px. The
 // asset is the trimmed 564x168 PNG (aspect 3.357) with the official 41px
 // transparent padding removed, so it pairs with Apple's edge-to-edge SVG at
 // the same height.
-const sizeClass = size === "lg" ? "h-14" : size === "md" ? "h-12" : "h-11";
+const sizeClass = size === "lg" ? "h-12 sm:h-14" : size === "md" ? "h-12" : "h-11";
 
 const href = playHref(utm);
 ---

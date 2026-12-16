@@ -16,7 +16,9 @@ const path = Astro.url.pathname;
 const locale = localeOf(path);
 const t = CHROME[locale];
 const sw = languageSwitch(path);
-const switchLabel = t.switchTo(sw.hreflang === "es" ? "es" : "en");
+// The accessible name starts with the visible "EN"/"ES" (WCAG 2.5.3), so a
+// voice-control user can say what they see.
+const switchLabel = `${sw.label}, ${t.switchTo(sw.hreflang === "es" ? "es" : "en")}`;
 
 // The download link on the English home is an in-page anchor; every other
 // locale points at its own home so the reader lands on a page that speaks
@@ -29,7 +31,7 @@ const downloadHref = locale === "en" ? "/#download" : t.home;
     <a href={t.home} class="flex min-h-11 items-center gap-3" aria-label={t.homeLabel}>
       <Image
         src={icon}
-        alt="Kalum"
+        alt=""
         width={36}
         height={36}
         densities={[1, 2, 3]}

@@ -1,6 +1,6 @@
 # kalum-web
 
-Static marketing site for Kalum (https://www.kalum.app), built with Astro 5 + Tailwind v4, deployed to GitHub Pages.
+Static marketing site for Kalum (https://kalum.app), built with Astro 5 + Tailwind v4, deployed to GitHub Pages.
 
 ## Local development
 
@@ -38,7 +38,7 @@ The repo is currently local-only. To go live:
    ```
 2. In repo Settings → Pages:
    - Source: **GitHub Actions**
-   - Custom domain: **www.kalum.app** (writes `CNAME` automatically; `public/CNAME` is preserved on each build).
+   - Custom domain: **kalum.app** (the apex; writes `CNAME` automatically; `public/CNAME` is preserved on each build).
    - Enforce HTTPS: **on** (after the cert provisions, ~10–60 minutes after DNS propagates).
 3. Configure DNS at your registrar:
    - Apex `kalum.app` — A records:
@@ -56,7 +56,7 @@ The repo is currently local-only. To go live:
      2606:50c0:8003::153
      ```
    - `www.kalum.app` — CNAME → `<your-github-username>.github.io.`
-   - GitHub Pages will 301 the apex to www automatically once the custom domain is set.
+   - With the apex as the custom domain, GitHub Pages answers `www.kalum.app` with a 301 to `https://kalum.app/`. The apex is the canonical host: every canonical, hreflang and sitemap URL uses `https://kalum.app/` with a trailing slash.
 4. Push to `main`. Actions runs `withastro/action@v3` then `actions/deploy-pages@v4`. The site updates in ~60–90 seconds.
 
 `.app` is on Google's HSTS preload list, so HTTPS is mandatory at the TLD level — no HTTP fallback needed.
@@ -65,7 +65,7 @@ The repo is currently local-only. To go live:
 
 ```
 .github/workflows/deploy.yml   GitHub Pages deploy
-public/CNAME                   www.kalum.app
+public/CNAME                   kalum.app
 public/robots.txt              Allow all
 public/favicon.png             Placeholder (rotary icon)
 public/apple-touch-icon.png    Placeholder (rotary icon)

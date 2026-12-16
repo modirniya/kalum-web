@@ -29,16 +29,19 @@ const { href, name, dialCode, sub, from = "", rate, hreflang, class: cls = "" } 
   href={href}
   hreflang={hreflang}
   class:list={[
-    "card group flex min-h-16 items-center gap-3 p-4 transition-shadow duration-200 hover:shadow-[var(--shadow-raised)] hover:border-[var(--color-outline)] sm:p-5",
+    "card group flex min-h-16 flex-wrap items-center gap-3 p-4 transition-shadow duration-200 hover:shadow-[var(--shadow-raised)] hover:border-[var(--color-outline)] sm:p-5",
     cls,
   ]}
 >
   {dialCode && <span class="dial-tag">+{dialCode}</span>}
-  <span class="min-w-0 flex-1">
+  {/* When the row runs out of room (large text, narrow phones) it wraps: the
+      price drops to its own line rather than squeezing the name into a column
+      one syllable wide, or pushing the card past the screen edge. */}
+  <span class="min-w-[min(100%,5em)] flex-1">
     <span class="block font-semibold leading-snug">{name}</span>
     {sub && <span class="mt-0.5 block text-sm text-[var(--color-ink-2)]">{sub}</span>}
   </span>
-  <span class="price-chip shrink-0 text-[0.9375rem]">
+  <span class="price-chip ms-auto shrink-0 text-[0.9375rem]">
     {from && <span class="me-1 text-[0.8125rem] font-medium">{from.trim()}</span>}<bdi>{rate}/min</bdi>
   </span>
   <Arrow class="hidden size-4 shrink-0 text-[var(--color-ink-2)] transition-transform group-hover:translate-x-0.5 sm:inline-block rtl:group-hover:-translate-x-0.5" />

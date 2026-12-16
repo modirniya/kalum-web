@@ -27,7 +27,7 @@ const { name, dialCode, from, rate, card, locale = "en", class: cls = "" } = Ast
 ---
 
 <aside class:list={["card p-6 text-[var(--color-ink)] shadow-[var(--shadow-float)] sm:p-7", cls]}>
-  <div class="flex items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-3">
     <p class="text-heading">{name}</p>
     <span class="dial-tag">+{dialCode}</span>
   </div>
