@@ -24,8 +24,9 @@ const SEO_CONTENT_UPDATE = "2026-07-20";
  * rate actually moved — the dates come from src/data/rate-changes.json, which
  * the refresh workflow updates when it commits a new card.
  *
- * Only pages ABOUT a rate move: /call/{slug}/, the hub, and the Spanish Mexico
- * page. The homepage and the evergreen explainers carry a rate strip too, but
+ * Only pages ABOUT a rate move: /call/{slug}/, both hubs, the Spanish
+ * destination pages, and the two from-UAE corridor pages whose hero card is
+ * one destination's rate (India, Pakistan). The homepage and the evergreen explainers carry a rate strip too, but
  * a repriced corridor is not a meaningful update to those pages, and bumping
  * every URL on every rate change is the same cry-wolf this file exists to
  * avoid.
@@ -137,6 +138,11 @@ export const GET: APIRoute = async () => {
   const { priced } = await pricedDestinations();
 
   const mexico = priced.find((d) => d.slug === "mexico");
+  /** A page that leads with one destination's rate moves when that rate does. */
+  const corridorLastmod = (slug: string) => {
+    const d = priced.find((p) => p.slug === slug);
+    return d ? later(rateLastmod(d.dialCode), SNIPPET_REWRITE) : SNIPPET_REWRITE;
+  };
   const hubLastmod = priced
     .map((d) => rateLastmod(d.dialCode))
     .reduce((latest, date) => (date > latest ? date : latest), SEO_CONTENT_UPDATE);
@@ -160,8 +166,8 @@ export const GET: APIRoute = async () => {
     // three deliberately — the 29 templated /call/ pages already show what
     // happens when this shape is mass-produced.
     { path: "/call-from-uae/", lastmod: SNIPPET_REWRITE },
-    { path: "/call-india-from-uae/", lastmod: SNIPPET_REWRITE },
-    { path: "/call-pakistan-from-uae/", lastmod: SNIPPET_REWRITE },
+    { path: "/call-india-from-uae/", lastmod: corridorLastmod("india") },
+    { path: "/call-pakistan-from-uae/", lastmod: corridorLastmod("pakistan") },
     { path: "/call/", lastmod: later(hubLastmod, SNIPPET_REWRITE) },
     ...priced.map((d) => ({
       path: `/call/${d.slug}/`,
@@ -180,7 +186,8 @@ export const GET: APIRoute = async () => {
     },
     { path: "/es/call-without-internet/", lastmod: LANGUAGES_ADDED },
     { path: "/es/how-it-works/", lastmod: FINDER_AND_COUNT },
-    { path: "/es/call/", lastmod: SNIPPET_REWRITE },
+    // Same rates hub as /call/ (RatesHubPage), so the same rule.
+    { path: "/es/call/", lastmod: later(hubLastmod, SNIPPET_REWRITE) },
     ...(["colombia", "guatemala", "honduras", "el-salvador"] as const).map(
       (slug) => {
         const d = priced.find((p) => p.slug === slug);
