@@ -15,8 +15,10 @@ const { size = "lg", utm = "kalum-web", cta = false, loading = "eager" } = Astro
 // Sized by height so the pair always lines up with GooglePlayBadge: lg 56px
 // (hero), md 48px, sm 44px (footer, still a full tap target). Both assets are
 // trimmed edge to edge, so equal heights look equal. They were 87/74/62px,
-// which stacked into a wall of badges on a phone.
-const sizeClass = size === "lg" ? "h-14" : size === "md" ? "h-12" : "h-11";
+// which stacked into a wall of badges on a phone. lg drops to 48px below the
+// sm breakpoint: at 56px the pair is 368px wide and wrapped onto two rows on a
+// 375px phone; at 48px it is 317px and sits on one row.
+const sizeClass = size === "lg" ? "h-12 sm:h-14" : size === "md" ? "h-12" : "h-11";
 
 const href = appleHref(utm);
 ---

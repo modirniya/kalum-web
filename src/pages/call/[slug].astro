@@ -163,6 +163,19 @@ const subhead = priceLed
   : valueSubline;
 const heroRateLine = `Currently ${from}${rate} a minute to any ${d.demonym} number.`;
 
+/*
+ * On a value-led page the softer second line opens the paragraph instead of
+ * sitting in the H1. At display size it ran to five lines on a 375px phone and
+ * pushed the price line and both store badges below the first screen; the
+ * same words at paragraph size take two. Price-led pages keep their short
+ * second line in the H1 — they already fit. Where calls over apps are
+ * restricted (UAE, Qatar) the intro already says the same thing in full, so
+ * the line is not repeated in it.
+ */
+const heroAccent = priceLed ? subhead : undefined;
+const heroLead =
+  priceLed || d.voipRestricted ? d.intro : `${subhead} ${d.intro}`;
+
 /**
  * Both titles lead with "Call {country}" because that is what these pages are
  * actually found on. Over the three months to 2026-08-30 the biggest queries
@@ -386,7 +399,7 @@ const structuredData = {
         <li aria-current="page" class="text-white/90">Call {d.name}</li>
       </ol>
     </nav>
-    <HeroCopy eyebrow={`Calling ${d.name} · +${d.dialCode}`} title={headline} accent={subhead} lead={d.intro} />
+    <HeroCopy eyebrow={`Calling ${d.name} · +${d.dialCode}`} title={headline} accent={heroAccent} lead={heroLead} />
 
     {
       /* The price left the headline, so it gets its own line rather than
@@ -397,7 +410,7 @@ const structuredData = {
       )
     }
 
-    <StoreBadges utm={`kalum-web-call-${d.slug}`} class="mt-8" />
+    <StoreBadges utm={`kalum-web-call-${d.slug}`} class="mt-6" />
 
     {
       readHere && readLocale && (
