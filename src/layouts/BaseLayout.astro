@@ -137,7 +137,14 @@ const structuredData = {
       logo: `${siteUrl}/apple-touch-icon.png`,
       sameAs: storeUrls,
       // The legal entity, spelled as the privacy policy and terms spell it.
-      parentOrganization: { "@type": "Organization", name: "NeuEra Apps LLC" },
+      // The same publisher node every NeuEra site uses; neuera.app itself does not answer
+      // over HTTPS, so the legal hub is the company's address.
+      parentOrganization: {
+        "@type": "Organization",
+        "@id": "https://legal.neuera.app/#organization",
+        name: "NeuEra Apps LLC",
+        url: "https://legal.neuera.app/",
+      },
     },
     {
       "@type": "WebSite",
