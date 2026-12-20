@@ -72,6 +72,7 @@ export const CHROME: Record<Locale, Chrome> = {
       { href: "/calling-app-vs-internet-calling/", label: "App vs internet calling" },
       { href: "/whatsapp-calls-blocked/", label: "Gulf calling app" },
       { href: "/support/", label: "Support" },
+      { href: "/about/", label: "About Kalum" },
     ],
     legalLinks: legalEn,
     madeBy: "Kalum is a product of NeuEra Apps",

@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHero from "../components/kit/PageHero.astro";
+import HeroCopy from "../components/kit/HeroCopy.astro";
+import Section from "../components/kit/Section.astro";
+import { coverage } from "../lib/rates";
+
+/*
+ * Who makes Kalum and what it is. Every claim here restates something the
+ * site already says (the home page hero, FAQ and steps); nothing new is
+ * claimed. No founding date, team size, address or figures beyond the live
+ * coverage count, which comes from lib/rates.ts like everywhere else.
+ *
+ * English only: like /support/, this page has no localized counterpart and is
+ * not in an hreflang group (src/lib/i18n.ts).
+ */
+const countries = await coverage();
+
+const canonical = "https://kalum.app/about/";
+
+// AboutPage node. `about` and `publisher` point at the same NeuEra Apps LLC
+// node BaseLayout declares as the Kalum Organization's parentOrganization.
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${canonical}#webpage`,
+  url: canonical,
+  name: "About Kalum",
+  inLanguage: "en",
+  isPartOf: { "@id": "https://kalum.app/#website" },
+  about: { "@id": "https://legal.neuera.app/#organization" },
+  publisher: { "@id": "https://legal.neuera.app/#organization" },
+};
+---
+
+<BaseLayout
+  title="About Kalum — the International Calling App"
+  description="Kalum is a pay-as-you-go app for cheap calls to landlines and mobiles abroad, made by NeuEra Apps LLC, a small US company."
+  canonical={canonical}
+>
+  <PageHero variant="compact" width="narrow">
+    <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "About" }]} />
+    <HeroCopy
+      eyebrow="About"
+      title="About Kalum"
+      lead="A pay-as-you-go app for cheap international calls to any phone."
+    />
+  </PageHero>
+
+  <Section width="narrow" place="center" class="!pt-8 md:!pt-10">
+    <div class="card space-y-8 p-6 sm:p-8">
+      <div>
+        <h2 class="text-xl font-bold">What Kalum is</h2>
+        <p class="mt-3 leading-relaxed">
+          Kalum is an international calling app for iPhone and Android. You call
+          landlines and mobiles in {countries}+ countries, and the person you
+          call answers on whatever phone they already have. They need no app,
+          no smartphone and no internet: Kalum places a regular phone call over
+          real phone networks.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          You sign up with your phone number, start with $4.99 in credit, and
+          see the exact per-minute rate before you dial. There is no
+          subscription, and your credit never expires.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold">Who it is for</h2>
+        <p class="mt-3 leading-relaxed">
+          Anyone calling someone abroad who is easier to reach on an ordinary
+          phone than on an internet app: parents and grandparents on a home
+          landline, friends on an older mobile, or anyone with no data on their
+          end.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold">Who makes it</h2>
+        <p class="mt-3 leading-relaxed">
+          Kalum is made by
+          <a href="https://legal.neuera.app/" class="link">NeuEra Apps LLC</a>,
+          a small US company. You can write to us at
+          <a href="mailto:hello@neuera.app" class="link">hello@neuera.app</a>
+          or through the <a href="/support/" class="link">support page</a>.
+          Read how we handle your data in our
+          <a href="/privacy/" class="link">privacy policy</a>, and the rules
+          for using Kalum in our <a href="/terms/" class="link">terms of service</a>.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+</BaseLayout>

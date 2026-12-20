@@ -154,6 +154,7 @@ export const GET: APIRoute = async () => {
     // both changed with the count correction.
     { path: "/how-it-works/", lastmod: FINDER_AND_COUNT },
     { path: "/support/", lastmod: "2026-07-02" },
+    { path: "/about/", lastmod: "2026-12-19" },
     { path: "/call-without-internet/", lastmod: LANGUAGES_ADDED },
     { path: "/calling-app-vs-internet-calling/", lastmod: FINDER_AND_COUNT },
     // Retitled 2026-09-02: 43 of its 46 named-query impressions were "gulf
