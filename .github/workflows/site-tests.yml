@@ -1,0 +1,25 @@
+name: Site tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The committed prices, so that a test run asks nothing of the live API.
+      - run: npm run build
+        env:
+          KALUM_RATES_OFFLINE: 1
+      - run: npm install --no-save playwright && npx playwright install --with-deps --only-shell chromium
+      - run: npm test

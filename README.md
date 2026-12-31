@@ -9,6 +9,8 @@ npm install
 npm run dev          # dev server on :4321
 npm run build        # outputs to dist/
 npm run preview      # serves dist/ locally
+npm install --no-save playwright && npx playwright install chromium   # once, for the next line
+npm test             # the built site in a real browser: pages, links, price finder, forms
 ```
 
 ## Phase 1 scope (this commit)

@@ -102,6 +102,7 @@
   }
 
   if (form && submitBtn && errorBox && successBox) {
+    const sendFailed = errorBox.innerHTML;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       errorBox.classList.add("hidden");
@@ -148,6 +149,7 @@
           throw new Error(`Webhook responded with ${response.status}`);
         }
       } catch (_err) {
+        errorBox.innerHTML = sendFailed;
         errorBox.classList.remove("hidden");
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
